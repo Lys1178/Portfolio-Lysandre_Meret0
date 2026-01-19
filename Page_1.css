@@ -1,0 +1,491 @@
+@font-face {
+    font-family: 'Trajan';
+    src: url('TrajanPro-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Frutiger65';
+    src: url('Frutiger65.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Helvetica Bold';
+    src: url('IBMPlexSans-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: normal;
+    font-style: bold;
+}
+:root {
+  --bg: #0b0b10;
+  --panel: #10131a;
+  --text: #e6e6f0;
+  --muted: #a6adbb;
+  --brand: #7c5cff;
+  --brand-2: #00e0b8;
+  --accent: #ffcc70;
+  --ring: rgba(124,92,255,.35);
+  --shadow: 0 10px 30px hsl(240 20% 5% / .35);
+  --radius: 16px;
+}
+html {
+  min-height: 100%;
+    scroll-padding-top: 100px; 
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at top left, rgba(124,92,255,0.25), transparent 60%),
+              radial-gradient(ellipse at bottom right, rgba(0,224,184,0.25), transparent 60%),
+              #050510;
+  background-attachment: fixed;
+  background-size: 100% 100%;  /* ← Change cover en 100% 100% */
+  background-repeat: no-repeat;  /* ← Ajoute cette ligne */
+}
+.background-decoratif {
+  position: absolute;
+  width: 1500px; /* Tu contrôles la largeur */
+  height: 150px; /* Tu contrôles la hauteur */
+  top: 300px; /* Position depuis le haut */
+  left: 0px; /* Position depuis la gauche */
+  z-index: -1; /* Passe derrière ton contenu */
+  opacity: 0.8; /* Optionnel : transparence */
+  animation: slide 1s infinite;
+  object-fit: cover;
+}
+@keyframes slide {
+    0% { transform: translateX(0); filter: grayscale(0%); }
+    25% { transform: translateX(-2px); filter: grayscale(100%); }
+    50% { transform: translateX(2px); filter: grayscale(0%); }
+    75% { transform: translateX(-2px); filter: grayscale(100%); }
+    100% { transform: translateX(0); filter: grayscale(0%); }
+}
+
+
+header {
+    background-color: #282727 transparent;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Logo à gauche, menu à droite */
+    padding: 0 30px;
+    position: relative;
+
+}
+
+header h1 {
+    position : relative;
+    font-size: 30px;
+    font-weight: bold;
+    color: #ffffff;
+    font-family: 'Trajan';
+    margin: 0; /* Enlève toutes les marges */
+    top : 5px;
+}
+
+.choix {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    font-weight: bold;
+    font-family: 'Helvetica Bold', bold;
+    /* Supprime les top: -70px et height: 0 */
+}
+
+.logo {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    top: 50px;
+    left: 20px;
+}
+
+.choix a {
+    display: flex;
+    align-items: center;
+    padding: 5px 15px;
+    border-radius: 5px;
+    background-color: aquamarine;
+    color: #474444;
+    font-weight: bold;
+    font-family: "Helvetica Bold" bold;
+    text-decoration: none;
+    height: 30px;
+    border: 3px solid rgb(86, 82, 82); /* Utilise la propriété raccourcie */
+}
+.choix a:hover {
+    animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translateX(0); filter: grayscale(0%); }
+    25% { transform: translateX(-2px); filter: grayscale(100%); }
+    50% { transform: translateX(2px); filter: grayscale(0%); }
+    75% { transform: translateX(-2px); filter: grayscale(100%); }
+    100% { transform: translateX(0); filter: grayscale(0%); }
+}
+
+
+.choix p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    font-family: Inria-serif;
+    margin: 0;
+    /* Supprime le top: 40px */
+}
+
+video {
+    position : relative;
+    width: 900px;
+    height: 200px;
+    left : 100px;
+    top : 200px;
+    margin-left : 100px;
+    transform: scale(1.5);
+    
+}
+.titre1 a {
+    display: flex;
+  position: fixed; /* IMPORTANT : pour être au-dessus de la vidéo */
+  top: 50%; /* Centre verticalement */
+  left: 62%; /* Centre horizontalement */
+  transform: translate(-50%, -50%); /* Centre parfaitement */
+  font-size: 20px;
+  font-weight: bold;
+  color :black ;
+  font-family: 'Helvetica Bold', bold;
+  text-align: center;
+    align-items: center;
+    justify-content: center;
+  z-index: 10; /* Au-dessus de la vidéo */
+  margin: 0;
+  text-decoration: none;
+  background-color: aquamarine;
+  width: 300px;
+height: 65px;
+}
+.titre1 a:hover {
+    background-color: #00FFFF;
+}
+.titre2 a {
+    display: flex;
+  position: fixed; /* IMPORTANT : pour être au-dessus de la vidéo */
+  top: 40%; /* Centre verticalement */
+  left: 62%; /* Centre horizontalement */
+  transform: translate(-50%, -50%); /* Centre parfaitement */
+  font-size: 20px;
+  font-weight: bold;
+  color :black ;
+  font-family: 'Helvetica Bold', bold;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  z-index: 10; /* Au-dessus de la vidéo */
+  margin: 0;
+  background-color: aquamarine;
+  width: 300px;
+height: 65px;
+    text-decoration: none;
+}
+.titre2 a:hover {
+    background-color: #00FFFF;
+}
+.image1 {
+    position: fixed;
+    width: 400px;
+    height: 300px;
+    left: 600px;
+    top: 250px;
+    margin-left: 100px;
+    transform: scale(1.5);
+}
+
+
+
+.Aboutme {
+    position: relative;
+    background-color: transparent;
+    border-radius: 50px;
+    width: 500px;
+    height: 600px;
+    margin-left: 100px;
+    font-family: 'Helvetica Bold', bold;
+    font-weight: bold;
+    font-size: 40px;
+    color: aquamarine;
+    border: 3px transparent;
+    top: 700px;
+    opacity: 1;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 3rem 2.5rem;
+    /* PAS de display: flex ici - reste une div classique */
+}
+
+.Aboutme-content { 
+    display: flex; /* Ajouté */
+    flex-wrap: wrap;
+    position: relative;
+    width: 40vh;
+    left : 37vh;
+    top : 20vh;
+    font-weight: bold;
+    color: aquamarine;
+    font-size: 18px;
+    font-family: 'Helvetica Bold', bold;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.compétence {
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border-radius: 50px;
+    padding: 15px 20px;
+    font-size: 18px;
+    color: aquamarine;
+    font-family: 'Frutiger65', sans-serif;
+}
+
+#particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* pour ne pas gêner les clics */
+  overflow: hidden;
+  z-index :1;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 1;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translate(0,-10vh); }
+  100% { transform: translate(100px,110vh); }
+}
+
+
+
+
+
+.Stat-container {
+    position: relative;
+    top: 50vh;
+    background: transparent;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.Stat-container > p {
+    font-family: 'Helvetica Bold', sans-serif;
+    font-size: 48px;
+    color: white;
+    margin-bottom: 3rem;
+}
+
+.Stat1, .Stat2, .Stat3, .Stat4, .Stat5 {
+    display: inline-block;
+    background: rgba(20, 25, 45, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 1rem;
+    min-width: 180px;
+    text-align: center;
+    color: white;
+    font-size: 18px;
+    font-family: 'Helvetica', sans-serif;
+    position: relative;
+}
+
+.progress-circle {
+    display: block;
+    margin: 0 auto 1rem;
+}
+
+.progress {
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.percentage {
+    position: absolute;
+    top: 5rem;
+    left: 51%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.Stat1 p, .Stat2 p, .Stat3 p, .Stat4 p, .Stat5 p {
+    margin-top: 1rem;
+    color: #b0b0b0;
+}
+
+.Projets-container {
+    height: 130vh;
+    width: 200vh;
+    position : relative;
+    top : 70vh;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+    font-size:40px;
+}
+.Projets-container p {
+    position: relative;
+    font-size: 40px;
+    margin: 0 0 20px 0;
+    left: 10vh;
+    top: 10vh;
+}
+.Flex-container {
+    display: flex;
+     flex-wrap: wrap;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    width:100vw;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+}
+
+
+.Projet1, .Projet2, .Projet3, .Projet4, .Projet5, .Projet6, .Projet7 {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    color:white;
+    width: 350px;
+    height: 300px;
+    background-color: #0a0a0a94;
+    border-radius: 20px;
+    border-color: white;
+    border :  1px solid rgb(37, 37, 37);
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.Projet1:hover, .Projet2:hover, .Projet3:hover, .Projet4:hover, .Projet5:hover, .Projet6:hover, .Projet7:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+.Projet1 p, .Projet2 p, .Projet3 p, .Projet4 p, .Projet5 p, .Projet6 p, .Projet7 p {
+    font-size: 20px;
+    left: 5px;
+    width: 100%;
+    height: 50%;
+    color: aquamarine;
+    font-family: 'Helvetica Bold', bold;
+}
+.compétence-projet, .compétence-projet2, .compétence-projet3 {
+    position: relative;
+    font-size: 16px;
+    color: #00FFFF;
+    margin: 5px 0;
+    font-family: 'Helvetica', sans-serif;
+}
+.Projet1 img, .Projet2 img, .Projet3 img, .Projet4 img, .Projet5 img, .Projet6 img, .Projet7 img {
+      object-fit: cover;  /* ← Ajoute cette ligne */
+    object-position: center;
+    width: 100%;
+    height: 50%;
+}
+
+
+.Comm-container {
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    top: 80vh;
+    color: aquamarine;
+    padding: 20px;
+}
+
+.Comm-container p {
+    position: relative;
+    font-size: 40px;
+    font-family: 'Helvetica Bold', bold;
+    margin: 0 0 20px 0;
+    left: 30vh;
+    top: -2vw;
+    align-self: flex-start;  /* Aligne à gauche */
+}
+
+
+.Comm-container input,
+.Comm-container textarea {
+    box-sizing: border-box;  /* ← Ajoute cette ligne */
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(127, 255, 212, 0.3);
+    border-radius: 12px;
+    padding: 15px 20px;
+    color: aquamarine;
+    font-size: 16px;
+    width: 100%;
+    max-width: 600px;
+    outline: none;
+    font-family: 'Helvetica', sans-serif;
+}
+
+/* Email - moyen */
+.Comm-container input{
+    height: 50px;
+    resize: vertical;
+
+}
+
+/* Message - grand */
+.Comm-container textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+/* Placeholders */
+.Comm-container input::placeholder,
+.Comm-container textarea::placeholder {
+    color: rgba(127, 255, 212, 0.5);
+}
+
+/* Focus */
+.Comm-container input:focus,
+.Comm-container textarea:focus {
+    border-color: rgba(127, 255, 212, 0.6);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+button {
+    position : relative ;
+    background: aquamarine;
+    border: none;   
+    left: 250px;
+    border-radius: 12px;
+    padding: 12px 30px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
